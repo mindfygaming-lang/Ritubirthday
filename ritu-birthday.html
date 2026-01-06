@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Ritu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+height:100vh;font-family:Poppins,sans-serif;
+background:radial-gradient(circle at top,#ff4f9a,#6a11cb);
+overflow:hidden;color:#fff;
+display:flex;justify-content:center;align-items:center;
+}
+
+/* INTRO */
+#intro{
+position:fixed;inset:0;
+background:linear-gradient(135deg,#000,#2b1055);
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+z-index:999;
+animation:introFade 1s ease forwards;
+}
+#intro h1{font-size:2em;margin-bottom:10px}
+#count{font-size:4em;margin-top:20px}
+
+@keyframes introFade{
+to{opacity:1}
+}
+
+/* MAIN CARD */
+.card{
+display:none;
+backdrop-filter:blur(25px);
+background:rgba(255,255,255,.15);
+border-radius:35px;
+padding:35px 25px;
+width:92%;max-width:460px;
+text-align:center;
+box-shadow:0 60px 120px rgba(0,0,0,.6);
+animation:enter 1.2s ease;
+}
+@keyframes enter{
+from{transform:scale(.5) translateY(80px);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+h1{font-size:2.6em}
+h2{font-weight:400}
+
+.photo{
+width:170px;height:170px;border-radius:50%;
+object-fit:cover;border:5px solid #fff;
+margin:18px auto;
+box-shadow:0 0 40px rgba(255,255,255,.9);
+animation:pulse 2.5s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.08)}}
+
+.cake{
+font-size:100px;cursor:pointer;
+animation:bounce 1.3s infinite;
+}
+@keyframes bounce{50%{transform:translateY(-25px)}}
+
+button{
+margin-top:18px;padding:16px 40px;
+border:none;border-radius:50px;
+font-weight:600;
+background:#fff;color:#333;
+cursor:pointer;transition:.3s;
+}
+button:hover{transform:scale(1.2)}
+
+.message{
+margin-top:22px;font-size:.95em;
+line-height:1.8;min-height:200px;
+}
+
+/* HEARTS */
+.heart{
+position:absolute;bottom:-20px;
+font-size:22px;animation:float 8s linear forwards;
+}
+@keyframes float{to{transform:translateY(-120vh);opacity:0}}
+
+/* CONFETTI */
+.confetti{
+position:absolute;width:8px;height:14px;
+background:var(--c);
+animation:fall 4s linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(120vh) rotate(720deg)}
+}
+
+/* FIREWORKS */
+.spark{
+position:absolute;width:6px;height:6px;
+background:white;border-radius:50%;
+animation:spark 1.2s ease-out forwards;
+}
+@keyframes spark{
+to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+<h1>Anas has made something special for you ❤️</h1>
+<div id="count">3</div>
+</div>
+
+<audio id="music">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3">
+</audio>
+
+<div class="card" id="main">
+<h1>Happy Birthday 🎉</h1>
+<h2>Ritu ❤️</h2>
+
+<img src="ritu.jpg" class="photo">
+
+<div class="cake" onclick="cutCake()">🎂</div>
+<p style="font-size:.8em">Cake cut karne ke liye tap karo</p>
+
+<button onclick="startSurprise()">Open Your Surprise 🎁</button>
+
+<div id="msg" class="message"></div>
+</div>
+
+<script>
+/* INTRO COUNTDOWN */
+let c=3;
+const count=document.getElementById("count");
+const intro=document.getElementById("intro");
+const main=document.getElementById("main");
+
+const timer=setInterval(()=>{
+c--;count.innerText=c;
+if(c===0){
+clearInterval(timer);
+intro.style.display="none";
+main.style.display="block";
+}
+},1000);
+
+/* MESSAGE */
+const text=`hello didi, mai aapka anas bol raha hu, mujhe pata hai aap abhi thik nhi hai
+kyunki aapka ek exam chhut gaya tha. Aur uski wajah se mujhe lgta aap
+depression me chali gayi thi. Mai kuchh kr nhi skta tha nhi toh bhot kuch
+krta kyunki aapne mujhe ek didi kaisi hoti hai, yeh dikhaya, aapne mujhe
+hamesha positive notes diye. Kabhi bhi kuchh galat krta toh aapne mujhe
+hamesha point out kiya ki yaha mai galat hu. Aur aapne hamesha courage diya
+cheezon ko sambhalne ka. Mai zyada toh nhi kr paya aapke birthday pr yeh
+chhota sa gift hai. Digital Gift🤣
+
+— Anas`;
+
+let i=0;
+function startSurprise(){
+document.getElementById("music").play();
+typeWriter();hearts();confetti();
+setInterval(fireworks,2000);
+}
+function typeWriter(){
+if(i<text.length){
+msg.innerHTML+=text.charAt(i);
+i++;setTimeout(typeWriter,35);
+}
+}
+function cutCake(){
+document.querySelector(".cake").innerHTML="🍰";
+fireworks();
+}
+function hearts(){
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),9000);
+},300);
+}
+function confetti(){
+for(let i=0;i<140;i++){
+const c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.setProperty("--c",`hsl(${Math.random()*360},100%,70%)`);
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+}
+function fireworks(){
+for(let i=0;i<45;i++){
+const s=document.createElement("div");
+s.className="spark";
+s.style.left="50%";s.style.top="50%";
+s.style.setProperty("--x",(Math.random()*350-175)+"px");
+s.style.setProperty("--y",(Math.random()*350-175)+"px");
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1200);
+}
+}
+</script>
+
+</body>
+</html>
